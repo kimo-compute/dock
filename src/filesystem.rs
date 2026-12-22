@@ -363,9 +363,9 @@ mod windows_impl {
                 }
                 let target = fs::read_link(&current).map_err(map_walk_err)?;
                 let joined = if target.is_absolute() {
-                    target
+                    target.clone()
                 } else {
-                    current.parent().unwrap().join(target)
+                    current.parent().unwrap().join(&target)
                 };
                 let canonical = fs::canonicalize(&joined).map_err(|_| RequestError::NotFound)?;
                 if !canonical.starts_with(&config.root) {
